@@ -1,0 +1,553 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+
+body {
+    font-family: 'League Spartan', sans-serif !important;
+}
+
+html {
+    font-size: 14px;
+    color: white;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+  color: white;
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #383536;
+    color: white;
+    font-family: League Spartan, sans-serif !important;
+}
+
+.navbar {
+    background-color: #383536;
+    color: white;
+    border-bottom: none !important;
+}
+
+.footer {
+    border-top: none !important;
+}
+
+.navbar-brand {
+    font-size: 30px;
+}
+
+.navbar .nav-link {
+    color: white !important;
+}
+
+.navbar .navbar-brand {
+    color: white !important;
+}
+
+.homePageHeading {
+    text-align: center;
+    font-family: League Spartan, sans-serif;
+    color: #6ADF11;
+}
+
+.homePageSubHeading {
+    text-align: center;
+    font-family: League Spartan, sans-serif;
+    white-space: pre-wrap;
+}
+
+.btnGetStarted {
+    background-color: #6ADF11;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    width: 280px;
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 100px;
+    margin-right: 100px;
+    left: -95%;
+    transform: translateX(95%);
+}
+
+
+.btnLogIn {
+    background-color: white;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    width: 380px;
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    left: -75%;
+    transform: translateX(75%);
+}
+
+.optionsHeading {
+    text-align: center;
+    font-family: 'League Spartan', sans-serif;
+    color: #6ADF11;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column; /*to make it below one another (in a column)*/
+    align-items: center;
+    gap: 40px; /*spacing between the buttons vertically*/
+}
+
+.btnLecturer {
+    width: 380px;
+    height: 70px;
+    background-color: white; 
+    color: black; 
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold; 
+    font-size: 20px;
+    border-radius: 10px;
+    border: none;
+}
+
+.btnCoordinator {
+    width: 380px;
+    height: 70px;
+    background-color: white;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 10px;
+    border: none;
+}
+
+.btnManager {
+    width: 380px;
+    height: 70px;
+    background-color: white;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 10px;
+    border: none;
+}
+
+.register-form {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2px;
+    background-color: #383536;
+    border-radius: 8px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        text-align: left; 
+        margin-left: 40px;
+        color: white;
+    }
+
+.form-control {
+    width: 100%; 
+    max-width: 400px; 
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin: 0 auto; 
+    display: block;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #6ADF11;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 30px;
+}
+
+    .btn-primary:hover {
+        background-color: #8FE94A;
+        color: black;
+    }
+
+.RegisterHeading {
+    text-align: center;
+    margin-top: -50px;
+    color: #6ADF11;
+}
+
+.backButtonContainer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.backButton {
+    background-color: #6ADF11;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 120px;
+}
+
+    .backButton:hover {
+        background-color: #8FE94A;
+    }
+
+.tooltip-container {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+}
+
+.question-mark {
+    background-color: #6ADF11;
+    color: black;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.tooltip-content {
+    display: none;
+    position: absolute;
+    background-color: #383536;
+    color: white;
+    border-radius: 5px;
+    top: 100%;
+    left: 450px;
+    z-index: 1;
+    width: 200px;
+    padding: 10px;
+}
+
+.tooltip-container:hover .tooltip-content {
+    display: block;
+}
+
+.lecturerIDInput {
+    width: 400px;
+    height: 40px;
+    border-radius: 5px;
+    left: 12%;
+    transform: translateX(12%);
+}
+
+.login-form {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2px;
+    background-color: #383536;
+    border-radius: 8px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.loginHeading {
+    text-align: center;
+    color: #6ADF11;
+}
+
+.HomePageMainHeading {
+    text-align: left;
+    margin-left: -50px;
+    margin-top: 90px;
+    color: #6ADF11;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    white-space: pre-wrap;
+}
+
+.HomePageMainHeading2 {
+    text-align: left;
+    margin-left: -100px;
+    margin-top: 50px;
+    color: #6ADF11;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    white-space: pre-wrap;
+}
+
+.HomePageMainHeading3 {
+    text-align: left;
+    margin-left: -100px;
+    margin-top: 50px;
+    color: #6ADF11;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    white-space: pre-wrap;
+}
+
+.HomePageSubHeading {
+    text-align: left;
+    margin-left: -50px;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 20px;
+    white-space: pre-wrap;
+}
+
+.HomePageSubHeading2 {
+    text-align: left;
+    margin-left: -80px;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 20px;
+    white-space: pre-wrap;
+}
+
+.HomePageSubHeading3 {
+    text-align: left;
+    margin-left: -80px;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 20px;
+    white-space: pre-wrap;
+}
+
+.btnSubmitClaim {
+    background-color: #6ADF11;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    width: 280px;
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 50px;
+    margin-left: -50px;
+}
+
+
+.btnViewClaimStatus {
+    background-color: white;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    width: 280px;
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    margin-left: 20px;
+}
+
+.nav-item {
+    font-family: 'League Spartan', sans-serif;
+    font-size: 20px;
+    margin-right: 20px;
+}
+
+.logoutButtonContainer {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.logoutButton {
+    background-color: #6ADF11;
+    color: black;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 120px;
+}
+
+.submitClaimHeading {
+    text-align: center;
+    color: #6ADF11;
+}
+
+.ClaimsPeriodStart {
+    width: 400px;
+    height: 40px;
+    margin-left: 45px;
+}
+
+.viewClaimStatusHeading {
+    text-align: center;
+    color: #6ADF11; 
+}
+
+.viewClaimStatusSubHeading {
+    text-align: center;
+    color: #6ADF11;
+}
+
+.viewClaimHistorySubHeading {
+    text-align: center;
+    color: #6ADF11;
+    font-size: 20px;
+}
+
+.table {
+    color: white;
+}
+
+.contactHeading {
+    text-align: center;
+    color: #6ADF11;
+}
+
+.contactSubHeading {
+    text-align: center;
+    color: #6ADF11;
+    font-size: 20px;
+}
+
+.homePicture1 {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    margin-left: 750px;
+    margin-top: -370px;
+    z-index: -1;
+}
+
+.registerButton {
+    width: 720px;
+    height: 60px;
+    margin-left: 285px;
+    margin-top: 50px;
+    background-color: #6ADF11;
+    color: black;
+    font-size: 20px;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.registerButton:hover {
+    background-color: forestgreen;
+}
+
+.loginButton {
+    width: 700px;
+    height: 60px;
+    margin-left: -120px;
+    margin-top: 50px;
+    background-color: #6ADF11;
+    color: black;
+    font-size: 20px;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.loginButton:hover {
+    background-color: forestgreen;
+}
+
+.adminHomeHeading {
+    text-align: center;
+    color: #6ADF11;
+}
+
+.adminHomeDescription {
+    text-align: center;
+    color: white; 
+    font-size: 30px; 
+    font-family: 'League Spartan', sans-serif;
+}
+
+.adminHomeButton1 {
+    width: 300px;
+    height: 60px;
+    background-color: #6ADF11; 
+    color: black; 
+    font-size: 20px; 
+    font-family: 'League Spartan', sans-serif;
+    margin-left: 210px;
+    margin-top: 80px;
+    border-radius: 10px;
+}
+
+.adminHomeButton2 {
+    width: 300px;
+    height: 60px;
+    background-color: white;
+    color: black;
+    font-size: 20px; 
+    font-family: 'League Spartan', sans-serif;
+    margin-left: 210px;
+    margin-top: 80px;
+    border-radius: 10px;
+}
+
+.form-container {
+    width: 100%; 
+    margin: 0 auto; 
+}
+
+.viewClaimStatusParagraph {
+    text-align: center;
+    color: #6ADF11;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 20px;
+}
+
+.SignUpConfirmHeading {
+    text-align: center;
+}
+
+.SignUpConfirmSubHeading {
+    text-align: center; 
+}
+
+.documentsHeading {
+    text-align: center;
+}
+
+.form-control2 {
+    margin-left: 170px;
+    width: 300px; 
+    height: 50px;
+}
+

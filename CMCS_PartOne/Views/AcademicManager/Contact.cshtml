@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Academic Manager Contact Request Page";
+}
+
+<h1 class="contactHeading">Contact</h1>
+<h3 class="contactSubHeading">Contact Programme Coordinator if you have any concerns, questions, or clarifications.</h3>
+
+<br>
+
+<form asp-controller="AcademicManager" asp-action="SubmitContactRequest" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label for="ManagerName">First Name</label>
+        <input type="text" id="ManagerName" name="FirstName" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label for="LastName">Last Name</label>
+        <input type="text" id="LastName" name="LastName" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label for="CoordinatorEmail">Programme Coordinator's Email</label>
+        <input type="email" id="CoordinatorEmail" name="Email" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label for="Description">Description</label>
+        <input type="text" id="Description" name="Description" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send</button>
+</form>
+
+<!--mailto-->
+<script>
+    function generateMailtoLink() {
+        var managerName = document.getElementById('ManagerName').value;
+        var managerID = document.getElementById('ManagerID').value;
+        var coordinatorEmail = document.getElementById('CoordinatorEmail').value;
+        var description = document.getElementById('Description').value;
+
+        //constructing the mailto URL
+        var mailtoLink = `mailto:${coordinatorEmail}?subject=Contact%20Request%20from%20Manager%20${managerName}&body=Employee%20ID:%20${managerID}%0D%0A${description}`;
+
+        //opening the mailto link
+        window.location.href = mailtoLink;
+
+        toastr.success('Contact Request successfully sent!');
+
+        return false; //prevent default form submission
+    }
+</script>
+
+<!--Toastr -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<!--for the toastr notifications-->
+<script>
+    $(document).ready(function () {
+
+        //customizing the toastr
+        toastr.options = {
+            "positionClass": "toast-top-right",
+            "timeOut": "10000", //10 seconds before the toast disappears
+            "extendedTimeOut": "5000", //additional 5 seconds when hovered over
+            "closeButton": true, //show close button on toast
+            "progressBar": true //display progress bar
+        };
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <text>
+          toastr.success('@TempData["SuccessMessage"]');
+        </text>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <text>
+          toastr.error('@TempData["ErrorMessage"]');
+        </text>
+    }
+    });
+</script>
+

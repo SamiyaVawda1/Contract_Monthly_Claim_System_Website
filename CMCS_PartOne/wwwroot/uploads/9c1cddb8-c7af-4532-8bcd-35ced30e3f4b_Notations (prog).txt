@@ -1,0 +1,13 @@
+Notations (prog)
+
+* = pointer 
+-> = pointer indirection
+[] = index of a pointer 
+& = address of a value 
+
+e.g int a = 5;
+
+int * pA = &a;
+
+the * is a pointer 
+

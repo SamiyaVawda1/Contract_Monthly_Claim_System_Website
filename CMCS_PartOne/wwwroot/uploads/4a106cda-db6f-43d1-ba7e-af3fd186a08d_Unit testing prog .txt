@@ -1,0 +1,9 @@
+Unit testing prog (UnitTesting1)
+
+create project with classes etc whatever
+
+then click on your solution and add new project -> unit test project .net framework
+
+rename test class to MathsTest
+
+then under references -> add new reference -> select project (solution name)

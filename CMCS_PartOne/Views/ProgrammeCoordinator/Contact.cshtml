@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Programme Coordinator Contact Request Page";
+}
+
+<h1 class="contactHeading">Contact</h1>
+<h2 class="contactSubHeading">Contact IC Lecturers if you have any concerns, questions, or clarifications.</h2>
+
+<br>
+
+<form asp-controller="ProgrammeCoordinator" asp-action="SubmitContactRequest" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label for="CoordinatorName">First Name</label>
+        <input type="text" id="CoordinatorName" name="FirstName" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label for="LastName">Last Name</label>
+        <input type="text" id="LastName" name="LastName" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label for="LecturerEmail">IC Lecturer's Email</label>
+        <input type="email" id="LecturerEmail" name="Email" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label for="Description">Description</label>
+        <input type="text" id="Description" name="Description" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send</button>
+</form>
+
+<!--mailto-->
+<script>
+    function generateMailtoLink() {
+        var coordinatorName = document.getElementById('CoordinatorName').value;
+        var lecturerEmail = document.getElementById('LecturerEmail').value;
+        var description = document.getElementById('Description').value;
+
+        // Constructing the mailto URL
+        var mailtoLink = `mailto:${lecturerEmail}?subject=Contact%20Request%20from%20${coordinatorName}&body=${encodeURIComponent(description)}`;
+
+        // Opening the mailto link
+        window.location.href = mailtoLink;
+
+        // Trigger success Toastr notification
+        toastr.success('Contact Request successfully sent!');
+
+        return false; // Prevent default form submission
+    }
+</script>
+
+<!--Toastr -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<!--for the toastr notifications-->
+<script>
+    $(document).ready(function () {
+
+        //customizing the toastr
+        toastr.options = {
+            "positionClass": "toast-top-right",
+            "timeOut": "10000", //10 seconds before the toast disappears
+            "extendedTimeOut": "5000", //additional 5 seconds when hovered over
+            "closeButton": true, //show close button on toast
+            "progressBar": true //display progress bar
+        };
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <text>
+              toastr.success('@TempData["SuccessMessage"]');
+        </text>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <text>
+              toastr.error('@TempData["ErrorMessage"]');
+        </text>
+    }
+    });
+</script>
+

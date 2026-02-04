@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Approve claims page";
+}
+
+<h1 class="viewClaimStatusHeading">Approve Claims</h1>
+<p class="viewClaimStatusSubHeading">Approve the claims of all IC Lecturers here.</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Claim ID</th>
+            <th>Lecturer ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Claims Period Start</th>
+            <th>Claims Period End</th>
+            <th>Hours Worked</th>
+            <th>Rate Per Hour</th>
+            <th>Total Amount</th>
+            <th>Description of Work</th>
+            <th>Claim Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.ClaimID</td>
+                <td>@claim.LecturerID</td>
+                <td>@claim.LecturerName</td>
+                <td>@claim.LecturerSurname</td>
+                <td>@claim.ClaimsPeriodStart.ToShortDateString()</td>
+                <td>@claim.ClaimsPeriodEnd.ToShortDateString()</td>
+                <td>@claim.HoursWorked</td>
+                <td>@claim.RatePerHour</td>
+                <td>@claim.TotalAmount</td>
+                <td>@claim.DescriptionOfWork</td>
+                <td>@claim.ClaimStatus</td>
+                <td>
+                    <form asp-action="ApproveClaim" method="post">
+                        <input type="hidden" name="claimID" value="@claim.ClaimID" />
+                        <button type="submit" class="btn btn-success">Approve</button>
+                    </form>
+                    <form asp-action="RejectClaimManager" method="post">
+                        <input type="hidden" name="claimID" value="@claim.ClaimID" />
+                        <button type="submit" class="btn btn-danger">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

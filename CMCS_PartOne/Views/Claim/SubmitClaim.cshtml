@@ -1,0 +1,182 @@
+﻿@model CMCS_PartOne.Models.Claim;
+
+@{
+    ViewData["Title"] = "Submit claim page";
+}
+
+<h1 class="submitClaimHeading">Submit a claim</h1>
+
+<div class="d-flex justify-content-center">
+<form asp-controller="Claim" asp-action="SubmitClaim" method="post" enctype="multipart/form-data" id="claimForm">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="form-group">
+            <label for="LecturerID" style="font-size: 20px; margin-left: 20px;">Lecturer ID</label>
+            <div class="tooltip-container" style="position: relative; display: inline-block;">
+                <input type="number" id="LecturerID" name="LecturerID" class="lecturerIDInput" required style="margin-left: -27px;">
+                <span class="question-mark" onclick="showTooltip()" style="position: absolute; right: -90px; top: 8px; cursor: pointer;">?</span>
+                <div id="tooltip" class="tooltip-content" style="display: none; position: absolute; left: 100%; margin-left: 10px; background-color: #f9f9f9; border: 1px solid #ccc; padding: 10px; z-index: 1;">
+                    Your Lecturer ID provided by your institution.
+                </div>
+            </div>
+        </div>
+
+
+    <div class="form-group">
+            <label for="LecturerName" style="font-size: 20px; margin-left: 20px;">First Name</label>
+        <input type="text" id="LecturerName" name="LecturerName" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+            <label for="LecturerSurname" style="font-size: 20px; margin-left: 20px;">Last Name</label>
+        <input type="text" id="LecturerSurname" name="LecturerSurname" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+            <label for="ClaimsPeriodStart" style="font-size: 20px; margin-left: 20px;">Claims period start date</label>
+        <div class="tooltip-container">
+                <input type="date" style="margin-left: 5px;" id="ClaimsPeriodStart" name="ClaimsPeriodStart" class="ClaimsPeriodStart" required>
+            <span class="question-mark" onclick="showTooltip()">?</span>
+            <div id="tooltip" class="tooltip-content">
+                The start day of how long you will be working on a contract.
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+            <label for="ClaimsPeriodEnd" style="font-size: 20px; margin-left: 20px;">Claims period end date</label>
+        <div class="tooltip-container">
+                <input type="date" style="margin-left: 5px;" id="ClaimsPeriodEnd" name="ClaimsPeriodEnd" class="ClaimsPeriodStart" required>
+            <span class="question-mark" onclick="showTooltip()">?</span>
+            <div id="tooltip" class="tooltip-content">
+                The last day of which you will be working on a contract.
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+            <label for="HoursWorked" style="font-size: 20px; margin-left: 20px;">Hours worked</label>
+        <input type="number" id="HoursWorked" name="HoursWorked" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+            <label for="RatePerHour" style="font-size: 20px; margin-left: 20px;">Rate per hour</label>
+        <input type="number" id="RatePerHour" name="RatePerHour" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+            <label for="DescriptionOfWork" style="font-size: 20px; margin-left: 20px;">Description of work</label>
+        <input type="text" id="DescriptionOfWork" name="DescriptionOfWork" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+            <label for="SupportingDocuments" style="font-size: 20px; margin-left: 20px;">Supporting documents</label>
+    <input type="file" id="SupportingDocuments" name="supportingDocuments" class="form-control" multiple>
+    </div>
+
+    <div class="form-group">
+            <label for="TotalAmount" style="font-size: 20px; margin-left: 20px;">Total Amount</label>
+            <input type="number" id="TotalAmount" name="TotalAmount" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</div>
+
+<script>
+    function showTooltip() {
+        var tooltip = document.getElementById('tooltip');
+        tooltip.style.display = tooltip.style.display === 'block' ? 'none' : 'block';
+    }
+</script>
+
+<!--Toastr -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+
+        //customizing the toastr
+        toastr.options = {
+            "positionClass": "toast-top-right", 
+            "timeOut": "10000", //10 seconds before the toast disappears
+            "extendedTimeOut": "5000", //additional 5 seconds when hovered over
+            "closeButton": true, //show close button on toast
+            "progressBar": true //display progress bar
+        };
+
+        //Toastr notifications (using the TempData declared in Controller)
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <text>
+        toastr.success("@Html.Raw(TempData["SuccessMessage"])");
+        toastr.info("@Html.Raw(TempData["AmountMessage"])");
+
+        setTimeout(function() {
+        window.location.href = '@Url.Action("ViewClaimStatus", "Claim")'; 
+        }, 5000); 
+        </text>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <text>
+        toastr.error("@Html.Raw(TempData["ErrorMessage"])");
+        </text>
+    }
+        });
+</script>
+
+<!--using jQuery for total amount calculation-->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        function calculateTotalAmount() {
+            const hoursWorked = parseFloat($("#HoursWorked").val()) || 0;
+            const ratePerHour = parseFloat($("#RatePerHour").val()) || 0;
+            const totalAmount = hoursWorked * ratePerHour;
+
+            //updating the the total payment field
+            $("#TotalAmount").val(totalAmount.toFixed(2)); //displaying as two decimal places
+        }
+
+        //trigger calculation on input changes -- so dynamically adjusting the total payment amount
+        $("#HoursWorked, #RatePerHour").on("input", calculateTotalAmount);
+    });
+</script>
+
+<!--validation using jQuery-->
+<script>
+    $(document).ready(function () {
+        $("#claimForm").on("submit", function (e) {
+            let isValid = true;
+            const hoursWorked = parseFloat($("#HoursWorked").val());
+            const ratePerHour = parseFloat($("#RatePerHour").val());
+            const totalPayment = parseFloat($("#TotalPayment").val());
+
+            //checking if values are positive
+            if (hoursWorked <= 0) {
+                toastr.error("Hours Worked must be greater than 0.");
+                isValid = false;
+            }
+            if (ratePerHour <= 0) {
+                toastr.error("Rate per Hour must be greater than 0.");
+                isValid = false;
+            }
+            if (totalPayment <= 0) {
+                toastr.error("Total Amount must be greater than 0.");
+                isValid = false;
+            }
+
+            //prevent form submission if validation fails
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+
+
+
+

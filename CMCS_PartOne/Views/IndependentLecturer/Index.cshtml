@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "IC Lecturer home page";
+}
+
+<h1 class="HomePageMainHeading">Streamline Your Claims, 
+Empower Your Work</h1>
+
+<p class="HomePageSubHeading">As an Independent Contractor Lecturer, you can effortlessly manage 
+your monthly claims through our user-friendly platform. Submit your 
+work hours, upload supporting documents, and track the status of your
+claims all in one place. With real-time updates and a comprehensive
+history of your submissions, the system ensures that your payments are
+processed accurately and on time, allowing you to focus on what you do
+best, teaching.</p>
+
+<img src="~/images/homepagepicture.png" alt="Home page picture of people discussing ideas" class="homePicture1" />
+
+<button class="btnSubmitClaim" onClick="directToSubmitClaimPage()">Submit a claim</button>
+<button class="btnViewClaimStatus" onclick="directToClaimStatusPage()">View claim status</button>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+
+<!--this is for the toastr that displays upon lecturer login regarding their claim status-->
+@section Scripts {
+    <script>
+        //dynamically displaying notifications using Toastr 
+        @foreach (var key in TempData.Keys.Where(k => k.StartsWith("ClaimNotification_")))
+        {
+           <text>
+              toastr.info("@TempData[key]"); 
+           </text>
+        }
+
+        //redirect on button click
+        function directToSubmitClaimPage() {
+            window.location.href = '/Claim/SubmitClaim';
+        }
+
+        function directToClaimStatusPage() {
+            window.location.href = '/Claim/ViewClaimStatus';
+        }
+    </script>
+}
+
+
+
+

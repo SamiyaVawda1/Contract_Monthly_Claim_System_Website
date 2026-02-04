@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Generate Invoice";
+}
+
+<h1>Generate an Invoice for Approved Claims</h1>
+
+<p>
+    Click the button below to generate and download an invoice summarizing all approved claims.
+</p>
+
+<form asp-controller="Invoice" asp-action="GenerateInvoicePost" method="post">
+    <button type="submit" class="btn btn-primary">Generate Invoice</button>
+</form>
+

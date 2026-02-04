@@ -1,0 +1,43 @@
+﻿@model List<CMCS_PartOne.Models.Claim>
+
+@{
+    ViewData["Title"] = "View Claim Status";
+}
+
+<h1 class="viewClaimStatusHeading">Claim Status</h1>
+<p class="viewClaimStatusParagraph">View the status of all your claims here.</p>
+
+<br>
+
+@if (Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Claim ID</th>
+                <th>Lecturer Name</th>
+                <th>Hours Worked</th>
+                <th>Rate per Hour</th>
+                <th>Total Amount</th>
+                <th>Claim Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var claim in Model)
+            {
+                <tr>
+                    <td>@claim.ClaimID</td>
+                    <td>@claim.LecturerName @claim.LecturerSurname</td>
+                    <td>@claim.HoursWorked</td>
+                    <td>@claim.RatePerHour</td>
+                    <td>@claim.TotalAmount</td>
+                    <td>@claim.ClaimStatus</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>@ViewBag.Message</p> <!-- Display message if no claims are found -->
+}

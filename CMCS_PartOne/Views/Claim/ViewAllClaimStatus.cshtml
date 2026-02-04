@@ -1,0 +1,53 @@
+﻿@model IEnumerable<CMCS_PartOne.Models.Claim>
+
+@{
+    ViewData["Title"] = "Manager - View All Claim Statuses";
+}
+
+<h1 class="viewClaimStatusHeading">View All Claim Statuses</h1>
+<p class="viewClaimHistorySubHeading">View the claim status of all IC Lecturers here.</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Claim ID</th>
+            <th>Lecturer ID</th>
+            <th>Lecturer Name</th>
+            <th>Lecturer Surname</th>
+            <th>Claims Period Start</th>
+            <th>Claims Period End</th>
+            <th>Hours Worked</th>
+            <th>Rate Per Hour</th>
+            <th>Total Amount</th>
+            <th>Description of Work</th>
+            <th>Claim Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var claim in Model)
+            {
+                <tr>
+                    <td>@claim.ClaimID</td>
+                    <td>@claim.LecturerID</td>
+                    <td>@claim.LecturerName</td>
+                    <td>@claim.LecturerSurname</td>
+                    <td>@claim.ClaimsPeriodStart.ToShortDateString()</td>
+                    <td>@claim.ClaimsPeriodEnd.ToShortDateString()</td>
+                    <td>@claim.HoursWorked</td>
+                    <td>@claim.RatePerHour</td>
+                    <td>@claim.TotalAmount</td>
+                    <td>@claim.DescriptionOfWork</td>
+                    <td>@claim.ClaimStatus</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="11">No claims found</td>
+            </tr>
+        }
+    </tbody>
+</table>
